@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מחשבון זונים לריצה</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-content">
+        <h1>מחשבון קצבים ודופק לפי ג'ו פריאל ומקמילן</h1>
+        <p>
+          הזן את ממוצע הדופק והקצב מטסט 10 ק"מ כדי לקבל המלצות מדויקות לאימונים
+          השונים.
+        </p>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="card">
+        <h2>נתוני הטסט</h2>
+        <form id="test-form" class="form-grid">
+          <label class="form-field">
+            <span>דופק ממוצע בטסט 10 ק"מ (ל"ד)</span>
+            <input
+              type="number"
+              id="avg-hr"
+              min="80"
+              max="230"
+              placeholder="לדוגמה: 172"
+              required
+            />
+          </label>
+
+          <label class="form-field">
+            <span>קצב ממוצע בטסט 10 ק"מ (דקות לק"מ)</span>
+            <input
+              type="text"
+              id="avg-pace"
+              placeholder="לדוגמה: 04:30"
+              pattern="^\s*\d{1,2}(:\d{2})?\s*$"
+              required
+            />
+            <small>ניתן להזין גם בפורמט עשרוני (לדוגמה 4.5 דקות לק"מ)</small>
+          </label>
+
+          <button type="submit" class="primary-button">חשב זונים</button>
+        </form>
+      </section>
+
+      <section id="results" class="card hidden">
+        <h2>ההמלצות שלך</h2>
+
+        <div class="results-grid">
+          <article class="result-block">
+            <h3>סבולת - נפח (21-42 ק"מ)</h3>
+            <p class="result-description">
+              אימוני נפח ארוכים בקצב יציב. מבוסס על זון 2 של ג'ו פריאל והקצבים של
+              מקמילן לאימוני נפח.
+            </p>
+            <ul>
+              <li><strong>קצב מומלץ:</strong> <span data-field="endurance-volume-pace"></span></li>
+              <li><strong>דופק מטרה:</strong> <span data-field="endurance-volume-hr"></span></li>
+            </ul>
+          </article>
+
+          <article class="result-block">
+            <h3>סבולת - מהירות (10-15 ק"מ)</h3>
+            <p class="result-description">
+              אימונים לבניית סבולת מהירה סביב קצב מרתון-חצי מרתון. שילוב של זון 3
+              על פי פריאל ומקדמי הקצב של מקמילן.
+            </p>
+            <ul>
+              <li><strong>קצב מומלץ:</strong> <span data-field="endurance-speed-pace"></span></li>
+              <li><strong>דופק מטרה:</strong> <span data-field="endurance-speed-hr"></span></li>
+            </ul>
+          </article>
+
+          <article class="result-block">
+            <h3>מהירות (5-10 ק"מ)</h3>
+            <p class="result-description">
+              אימוני איכות לקצב תחרות של 5-10 ק"מ. מבוסס על זון 4-5a של פריאל והמלצות
+              מקמילן למהירויות תחרותיות.
+            </p>
+            <ul>
+              <li><strong>קצב מומלץ:</strong> <span data-field="speed-pace"></span></li>
+              <li><strong>דופק מטרה:</strong> <span data-field="speed-hr"></span></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">חלוקת אימונים מפורטת</h3>
+        <div class="detailed-grid">
+          <article class="detail-card">
+            <h4>אימוני נפח</h4>
+            <p>ריצות שוטפות וארוכות לבניית בסיס אירובי.</p>
+            <ul>
+              <li>קצב: <span data-field="long-run-pace"></span></li>
+              <li>דופק: <span data-field="long-run-hr"></span></li>
+            </ul>
+          </article>
+
+          <article class="detail-card">
+            <h4>אינטרוולים קצרים (עד 700 מ')</h4>
+            <p>מאמצים מהירים עם התאוששות מלאה לחידוד מהירות.</p>
+            <ul>
+              <li>קצב: <span data-field="short-interval-pace"></span></li>
+              <li>דופק: <span data-field="short-interval-hr"></span></li>
+            </ul>
+            <small class="result-note" data-note="short-interval"></small>
+          </article>
+
+          <article class="detail-card">
+            <h4>אימוני טמפו</h4>
+            <p>ריצות רציפות סביב סף הלקטאט לשיפור סבולת מהירה.</p>
+            <ul>
+              <li>קצב: <span data-field="tempo-pace"></span></li>
+              <li>דופק: <span data-field="tempo-hr"></span></li>
+            </ul>
+          </article>
+
+          <article class="detail-card">
+            <h4>אינטרוולים ארוכים (800-4000 מ')</h4>
+            <p>סדרות סביב קצב 10 ק"מ לשיפור היכולת התחרותית.</p>
+            <ul>
+              <li>קצב: <span data-field="long-interval-pace"></span></li>
+              <li>דופק: <span data-field="long-interval-hr"></span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="actions">
+          <button id="reset-button" class="secondary-button">איפוס</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        החישובים מבוססים על אחוזי הדופק של ג'ו פריאל ועל יחסי המרה של מקמילן
+        בין קצב סף לקצבי אימון מסוגים שונים.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
